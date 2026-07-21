@@ -6,6 +6,7 @@ const PROJECTS = [
   {
     name: "Lulu Hypermarket",
     initials: "LH",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/25/1f/2b/251f2b16-9917-2daa-6ca5-4a4c35c90e43/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg",
     color: "linear-gradient(135deg,#fa7343,#ff9a5c)",
     category: "E-Commerce · Retail",
     region: "India",
@@ -21,6 +22,7 @@ const PROJECTS = [
   {
     name: "Invest Qatar IPMS",
     initials: "IQ",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/36/db/9d36db80-8dfa-6c7d-3c5b-92c1814d3654/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png/512x512bb.jpg",
     color: "linear-gradient(135deg,#4a5568,#718096)",
     category: "Enterprise · Fintech",
     region: "Qatar / Global",
@@ -34,6 +36,7 @@ const PROJECTS = [
   {
     name: "Education City",
     initials: "EC",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/42/6c/b9/426cb9e9-ad3a-3b1c-18f4-59d9c92f791b/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-0-85-220.png/512x512bb.jpg",
     color: "linear-gradient(135deg,#8b5cf6,#c084fc)",
     category: "Lifestyle · EdTech",
     region: "Qatar",
@@ -47,6 +50,7 @@ const PROJECTS = [
   {
     name: "QNA News",
     initials: "QN",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/bc/94/5cbc9429-add3-e03c-7bb9-f34d8a8af12c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
     color: "linear-gradient(135deg,#0ea5e9,#38bdf8)",
     category: "News & Media",
     region: "Qatar",
@@ -60,6 +64,7 @@ const PROJECTS = [
   {
     name: "YallaToys",
     initials: "YT",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/8c/b4/f38cb4a6-8dc3-f254-8c3e-4d28e97406e4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
     color: "linear-gradient(135deg,#ec4899,#f472b6)",
     category: "E-Commerce",
     region: "MENA / Global",
@@ -73,6 +78,7 @@ const PROJECTS = [
   {
     name: "Mzayen",
     initials: "MZ",
+    icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/98/07/b7980708-a88b-bab8-a3ef-aa758ee60e89/AppIcon-0-0-1x_U007ephone-0-0-sRGB-0-85-220.jpeg/512x512bb.jpg",
     color: "linear-gradient(135deg,#22c55e,#4ade80)",
     category: "E-Commerce",
     region: "Egypt",
@@ -137,12 +143,20 @@ function starRow(rating) {
   return `<span class="card__rating">★ ${rating}</span>`;
 }
 
+function iconMarkup(p) {
+  if (p.icon) {
+    return `<img class="card__icon card__icon--img" src="${p.icon}" alt="${p.name} app icon"
+              onerror="this.outerHTML='<div class=&quot;card__icon&quot; style=&quot;background:${p.color}&quot;>${p.initials}</div>'">`;
+  }
+  return `<div class="card__icon" style="background:${p.color}">${p.initials}</div>`;
+}
+
 function renderProjects() {
   const grid = document.getElementById("project-grid");
   grid.innerHTML = PROJECTS.map(p => `
     <article class="card ${p.featured ? "card--featured" : ""}">
       <div class="card__top">
-        <div class="card__icon" style="background:${p.color}">${p.initials}</div>
+        ${iconMarkup(p)}
         <div class="card__title-group">
           <p class="card__name">${p.name}</p>
           <div class="card__meta">
