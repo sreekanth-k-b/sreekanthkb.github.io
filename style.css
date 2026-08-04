@@ -2,14 +2,17 @@
    DESIGN TOKENS
    ============================================ */
 :root {
-  --ink: #101114;
-  --panel: #1a1b21;
-  --panel-2: #212229;
+  /* brand-doc palette: primary (Dark Navy), accent (Teal), neutral (Light Gray) */
+  --ink: #1A1A2E;
+  --panel: #23243D;
+  --panel-2: #2B2C49;
   --line: rgba(255,255,255,0.09);
-  --paper: #f2f3f6;
-  --mist: #9298a8;
-  --swift: #fa7343;
-  --swift-dim: rgba(250,115,67,0.14);
+  --paper: #ECEFF1;
+  --mist: #9599B8;
+  --swift: #16A085;
+  --swift-light: #34BEA3;
+  --swift-pale: #8FE9D3;
+  --swift-dim: rgba(22,160,133,0.14);
   --signal: #35d07f;
   --gold: #ffc94a;
 
@@ -188,8 +191,8 @@ img { max-width: 100%; display: block; }
   transition: transform 0.15s ease, background 0.15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn--primary { background: var(--swift); color: #1a0e08; }
-.btn--primary:hover { background: #ff8659; }
+.btn--primary { background: var(--swift); color: var(--ink); }
+.btn--primary:hover { background: var(--swift-light); }
 .btn--ghost { border: 1px solid var(--line); color: var(--paper); }
 .btn--ghost:hover { background: var(--panel); }
 
@@ -259,8 +262,8 @@ img { max-width: 100%; display: block; }
   gap: 14px;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.card:hover { border-color: rgba(250,115,67,0.4); transform: translateY(-3px); }
-.card--featured { border-color: rgba(250,115,67,0.5); background: linear-gradient(160deg, var(--panel), var(--panel-2)); }
+.card:hover { border-color: rgba(22,160,133,0.4); transform: translateY(-3px); }
+.card--featured { border-color: rgba(22,160,133,0.5); background: linear-gradient(160deg, var(--panel), var(--panel-2)); }
 
 .card__top { display: flex; align-items: center; gap: 14px; }
 .card__icon {
@@ -304,7 +307,7 @@ img { max-width: 100%; display: block; }
 .card__highlight {
   font-size: 12.8px;
   background: var(--swift-dim);
-  color: #ffb08c;
+  color: var(--swift-pale);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   line-height: 1.4;
